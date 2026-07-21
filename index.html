@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICF 核心職能・道德準則 記憶訓練</title>
+<style>
+:root{
+  --pine:#1D4E44; --pine-deep:#123830; --pine-soft:#E4EFEA;
+  --ink:#22302C; --ink-soft:#5C6B66;
+  --paper:#F4F7F5; --card:#FFFFFF;
+  --gold:#C08A2D; --gold-soft:#F6EDDB;
+  --rust:#B4543E; --rust-soft:#F7E6E1;
+  --line:#D8E2DD;
+  --radius:14px;
+  --serif:"Noto Serif TC","PMingLiU",serif;
+  --sans:"Noto Sans TC","Microsoft JhengHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.65;padding-bottom:80px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header{background:var(--pine-deep);color:#F2F5F1;padding:26px 0 20px}
+header .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px}
+h1{font-family:var(--serif);font-size:1.45rem;font-weight:700;letter-spacing:.06em}
+.sub{font-size:.8rem;opacity:.75;letter-spacing:.12em}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--pine);box-shadow:0 2px 10px rgba(18,56,48,.25)}
+nav.tabs .wrap{display:flex;overflow-x:auto;gap:2px;padding:0 8px}
+.tab{flex:0 0 auto;background:none;border:none;color:#CFE0D8;font-family:var(--sans);font-size:.92rem;padding:13px 16px;cursor:pointer;border-bottom:3px solid transparent;letter-spacing:.05em;white-space:nowrap}
+.tab.active{color:#fff;border-bottom-color:var(--gold);font-weight:700}
+main{padding:22px 0}
+.panel{display:none}
+.panel.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.scope{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 16px;font-size:.88rem;cursor:pointer;color:var(--ink-soft);font-family:var(--sans)}
+.chip.on{background:var(--pine);border-color:var(--pine);color:#fff;font-weight:700}
+
+.cat-rail{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:20px}
+.cat-card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--pine);border-radius:10px;padding:10px 12px}
+.cat-card .letter{font-family:var(--serif);font-size:1.3rem;color:var(--pine);font-weight:700}
+.cat-card .cname{font-size:.85rem;font-weight:700}
+.cat-card .cnums{font-size:.75rem;color:var(--ink-soft)}
+
+.comp-block{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px;overflow:hidden}
+.comp-head{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;user-select:none}
+.comp-head:hover{background:var(--pine-soft)}
+.badge{flex:0 0 auto;width:38px;height:38px;border-radius:10px;background:var(--pine);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.1rem;font-weight:700}
+.badge.eth{background:var(--gold)}
+.comp-title{font-weight:700;font-size:1rem}
+.comp-en{font-size:.78rem;color:var(--ink-soft)}
+.comp-cat{margin-left:auto;font-size:.75rem;color:var(--pine);border:1px solid var(--pine);border-radius:6px;padding:1px 7px;flex:0 0 auto}
+.comp-body{display:none;border-top:1px dashed var(--line);padding:12px 16px 16px}
+.comp-block.open .comp-body{display:block}
+.comp-def{font-size:.88rem;color:var(--ink-soft);background:var(--pine-soft);border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.sub-item{display:flex;gap:10px;padding:8px 4px;border-bottom:1px solid #EEF3F0;font-size:.92rem}
+.sub-item:last-child{border-bottom:none}
+.sub-n{flex:0 0 auto;font-family:var(--serif);color:var(--pine);font-weight:700;min-width:44px}
+.kw{background:var(--gold-soft);border-bottom:2px solid var(--gold);border-radius:3px;padding:0 2px;font-weight:700}
+.hidekw .kw{color:transparent;background:var(--gold-soft);border-bottom:2px solid var(--gold);border-radius:3px;user-select:none}
+.hidekw .kw:active,.hidekw .kw.reveal{color:inherit}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 16px}
+.btn{font-family:var(--sans);border:none;border-radius:10px;padding:11px 20px;font-size:.95rem;cursor:pointer;letter-spacing:.04em}
+.btn-primary{background:var(--pine);color:#fff;font-weight:700}
+.btn-primary:hover{background:var(--pine-deep)}
+.btn-ghost{background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
+.btn-ghost.on{border-color:var(--gold);color:var(--gold);font-weight:700}
+.hint{font-size:.8rem;color:var(--ink-soft);margin-bottom:14px}
+
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;box-shadow:0 3px 14px rgba(29,78,68,.06)}
+.qmeta{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--ink-soft);margin-bottom:12px}
+.qprog{font-family:var(--serif);color:var(--pine);font-weight:700}
+.qtype-tag{background:var(--pine-soft);color:var(--pine);border-radius:6px;padding:2px 8px;font-weight:700}
+.qtext{font-size:1.02rem;margin-bottom:16px}
+.qtext .blank{display:inline-block;min-width:72px;border-bottom:2px solid var(--gold);color:var(--gold);text-align:center;font-weight:700}
+.opts{display:grid;gap:9px}
+.opt{text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.95rem;cursor:pointer;font-family:var(--sans);transition:border-color .12s}
+.opt:hover{border-color:var(--pine)}
+.opt.correct{background:var(--pine-soft);border-color:var(--pine);font-weight:700}
+.opt.wrong{background:var(--rust-soft);border-color:var(--rust)}
+.opt:disabled{cursor:default;opacity:.92}
+.feedback{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:.9rem;display:none}
+.feedback.show{display:block}
+.feedback.ok{background:var(--pine-soft);border-left:4px solid var(--pine)}
+.feedback.no{background:var(--rust-soft);border-left:4px solid var(--rust)}
+.feedback .src{font-family:var(--serif);font-weight:700;color:var(--pine)}
+.next-row{margin-top:14px;text-align:right}
+.result{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 20px;text-align:center}
+.result .big{font-family:var(--serif);font-size:2.6rem;color:var(--pine);font-weight:700}
+.result .msg{color:var(--ink-soft);margin:6px 0 18px}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:20px}
+.stat-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat-card .sname{font-weight:700;font-size:.9rem;margin-bottom:6px}
+.bar{height:8px;background:#E5ECE8;border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pine)}
+.stat-card .snum{font-size:.78rem;color:var(--ink-soft);margin-top:4px}
+.weak-item{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--rust);border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:.9rem}
+.weak-item .sub-n{color:var(--rust)}
+.empty{color:var(--ink-soft);font-size:.9rem;padding:12px 0}
+footer{margin-top:30px;text-align:center;font-size:.75rem;color:var(--ink-soft)}
+@media(max-width:600px){h1{font-size:1.2rem}.qtext{font-size:.98rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>ICF 條文記憶訓練</h1>
+  <div class="sub">2025 核心職能 × 道德準則 — Coach Rex 練習室</div>
+</div></header>
+<nav class="tabs"><div class="wrap">
+  <button class="tab active" data-p="learn">學習</button>
+  <button class="tab" data-p="classify">歸類測驗</button>
+  <button class="tab" data-p="cloze">填空測驗</button>
+  <button class="tab" data-p="number">條號測驗</button>
+  <button class="tab" data-p="review">弱點複習</button>
+  <button class="tab" data-p="stats">學習紀錄</button>
+</div></nav>
+<main class="wrap">
+<!-- 學習 -->
+<section class="panel active" id="p-learn">
+  <div class="scope" id="learnScope"></div>
+  <div class="cat-rail" id="catRail"></div>
+  <div class="toolbar">
+    <button class="btn btn-ghost" id="toggleKw">遮住關鍵字(點字可顯示)</button>
+    <button class="btn btn-ghost" id="expandAll">全部展開</button>
+  </div>
+  <p class="hint">金色底線為每一條的關鍵字,也是填空測驗會考的地方。</p>
+  <div id="learnList"></div>
+</section>
+
+<!-- 歸類測驗 -->
+<section class="panel" id="p-classify">
+  <div class="scope" id="classifyScope"></div>
+  <p class="hint">看條文內容,判斷它屬於哪一項職能或道德準則章節——練 ABCD 分類最有效。</p>
+  <div class="toolbar"><button class="btn btn-primary" id="startClassify">開始 10 題</button></div>
+  <div id="classifyArea"></div>
+</section>
+
+<!-- 填空測驗 -->
+<section class="panel" id="p-cloze">
+  <div class="scope" id="clozeScope"></div>
+  <p class="hint">條文中的關鍵字被挖空,從四個選項中選出正確的詞。</p>
+  <div class="toolbar"><button class="btn btn-primary" id="startCloze">開始 10 題</button></div>
+  <div id="clozeArea"></div>
+</section>
+
+<!-- 條號測驗 -->
+<section class="panel" id="p-number">
+  <div class="scope" id="numberScope"></div>
+  <p class="hint">給你條號,選出正確的條文內容;干擾選項來自同一項職能,考驗你分得多細。</p>
+  <div class="toolbar"><button class="btn btn-primary" id="startNumber">開始 10 題</button></div>
+  <div id="numberArea"></div>
+</section>
+
+<!-- 弱點複習 -->
+<section class="panel" id="p-review">
+  <p class="hint">系統會挑出你答錯過、且還沒連續答對兩次的條文,混合出題。</p>
+  <div class="toolbar"><button class="btn btn-primary" id="startReview">開始弱點複習</button></div>
+  <div id="reviewArea"></div>
+</section>
+
+<!-- 學習紀錄 -->
+<section class="panel" id="p-stats">
+  <div id="statsArea"></div>
+  <div class="toolbar" style="margin-top:16px"><button class="btn btn-ghost" id="resetStats">清除所有紀錄</button></div>
+</section>
+
+<footer>依據 2025 ICF Core Competencies 與 ICF Code of Ethics 整理・僅供個人學習使用</footer>
+</main>
+<script>
+/* ====== 資料:【】內為關鍵字 ====== */
+const COMPETENCIES=[
+{id:"1",cat:"A",name:"展現道德實踐",en:"Demonstrates Ethical Practice",def:"理解並持續應用教練倫理與教練標準",subs:[
+{n:"1.01",t:"在與客戶、贊助者及相關利害關係人的互動中,展現個人的【誠信】與【誠實】"},
+{n:"1.02",t:"對客戶的【身分】、環境、經歷、【價值觀】與信念保持敏感度"},
+{n:"1.03",t:"使用【適當】且【尊重】客戶、贊助者及相關利害關係人的語言"},
+{n:"1.04",t:"遵守【ICF 道德準則】並維護【ICF 核心價值】"},
+{n:"1.05",t:"依據利害關係人協議及相關法律,對客戶資訊【保密】"},
+{n:"1.06",t:"維持教練、【顧問】、【心理治療】與其他支持專業之間的區別"},
+{n:"1.07",t:"適時將客戶【轉介】給其他支持專業人員"}]},
+{id:"2",cat:"A",name:"體現教練心態",en:"Embodies a Coaching Mindset",def:"作為教練,持續投入個人與專業的學習與發展;必要時與教練督導或導師教練合作;發展並維持開放、好奇、彈性且以客戶為中心的心態",subs:[
+{n:"2.01",t:"承認客戶對自己的【選擇】負責"},
+{n:"2.02",t:"持續投入教練的學習與發展,包括保持對當前教練【最佳實務】與【科技】運用的了解"},
+{n:"2.03",t:"發展持續的【反思實踐】以提升自己的教練工作"},
+{n:"2.04",t:"保持覺察並開放面對【偏見】、情境與【文化】對自己及他人的影響"},
+{n:"2.05",t:"運用自我覺察與【直覺】以造福客戶"},
+{n:"2.06",t:"發展並維持管理自身【情緒】的能力"},
+{n:"2.07",t:"在每次會談【前、中、後】,維持情緒、身體與心理的【健康】"},
+{n:"2.08",t:"必要時向【外部資源】尋求協助"},
+{n:"2.09",t:"培養自己、客戶與教練過程中的【開放】與【好奇】"},
+{n:"2.10",t:"保持覺察自己的【想法】與【行為】對客戶及他人的影響"}]},
+{id:"3",cat:"B",name:"建立和維護協議",en:"Establishes and Maintains Agreements",def:"與客戶及相關利害關係人合作,就教練關係、過程、計畫與目標建立清晰的協議;為整體教練合約及每次會談建立協議",subs:[
+{n:"3.01",t:"描述自己的【教練哲學】,並向潛在客戶與利害關係人清楚定義教練【是什麼、不是什麼】"},
+{n:"3.02",t:"就關係中什麼是適當的、提供什麼與不提供什麼,以及客戶與相關利害關係人的【責任】達成協議,包括致力於朝【教練目標】努力"},
+{n:"3.03",t:"就教練關係的準則與具體參數達成協議,例如後勤、【費用】、時間安排、期程、【終止】、保密與納入他人"},
+{n:"3.04",t:"與客戶及相關利害關係人合作,建立整體【教練計畫】與目標"},
+{n:"3.05",t:"與客戶合作,確認客戶與教練的【適配性】"},
+{n:"3.06",t:"與客戶合作,確認或再次確認他們想在【會談】中達成的目標"},
+{n:"3.07",t:"與客戶合作,定義客戶認為需要【處理或解決】的事項,以達成會談目標"},
+{n:"3.08",t:"與客戶合作,定義或再次確認教練合約或單次會談的【成功衡量標準】"},
+{n:"3.09",t:"與客戶合作,管理會談的【時間】與【焦點】"},
+{n:"3.10",t:"除非客戶另有指示,否則持續朝客戶【期望的成果】方向進行教練"},
+{n:"3.11",t:"與客戶合作,以【尊重】客戶與教練經驗的方式【結束】教練關係"},
+{n:"3.12",t:"必要時【重新檢視】教練協議,以確保教練方式符合客戶【需求】"}]},
+{id:"4",cat:"B",name:"培養信任和安全感",en:"Cultivates Trust and Safety",def:"與客戶合作,創造安全、支持的環境,讓客戶能自由分享;維持相互尊重與信任的關係",subs:[
+{n:"4.01",t:"尋求理解客戶所處的【情境】,可能包括其身分、環境、經歷、價值觀與信念"},
+{n:"4.02",t:"尊重客戶的身分、觀點、【風格】與【語言】,並調整自己的教練方式以適應客戶"},
+{n:"4.03",t:"認可並尊重客戶在教練過程中獨特的【才能】、洞見與努力"},
+{n:"4.04",t:"對客戶展現支持、【同理】與關心"},
+{n:"4.05",t:"認可並支持客戶表達【感受】、觀點、擔憂、信念與建議"},
+{n:"4.06",t:"展現開放與【透明】,作為展現【脆弱】並與客戶建立信任的方式"}]},
+{id:"5",cat:"B",name:"維持臨在",en:"Maintains Presence",def:"全然覺知並與客戶同在,展現開放、彈性、穩定且自信的風格",subs:[
+{n:"5.01",t:"保持【專注】、觀察、同理並【回應】客戶"},
+{n:"5.02",t:"在教練過程中展現【好奇心】"},
+{n:"5.03",t:"保持覺察【當下】自己與客戶正在浮現的一切"},
+{n:"5.04",t:"管理自己的【情緒】以與客戶【同在】"},
+{n:"5.05",t:"在教練過程中,展現與客戶【強烈情緒】工作的信心"},
+{n:"5.06",t:"能自在地處於【不知道】的空間"},
+{n:"5.07",t:"創造或允許【沉默】、暫停或【反思】的空間"}]},
+{id:"6",cat:"C",name:"積極聆聽",en:"Listens Actively",def:"專注於客戶所說與未說的,以充分理解在客戶系統脈絡中所傳達的訊息,並支持客戶的自我表達",subs:[
+{n:"6.01",t:"考量客戶的【情境】、身分、環境、經歷、價值觀與信念,以加深對客戶所傳達訊息的理解"},
+{n:"6.02",t:"【反映】或【總結】客戶所傳達的內容,以確保清晰與理解"},
+{n:"6.03",t:"當客戶傳達的內容有【更多意涵】時,能辨識並【探詢】"},
+{n:"6.04",t:"注意、認可並探索客戶的情緒、【能量轉換】、【非語言】訊號或其他行為"},
+{n:"6.05",t:"整合客戶的言語、【語調】與【肢體語言】,以判斷所傳達訊息的完整意義"},
+{n:"6.06",t:"注意客戶【跨會談】的行為與情緒趨勢,以辨別【主題與模式】"}]},
+{id:"7",cat:"C",name:"喚起覺察",en:"Evokes Awareness",def:"運用強有力提問、沉默、隱喻或類比等工具與技術,促進客戶的洞見與學習",subs:[
+{n:"7.01",t:"在決定什麼可能最有用時,考量客戶的【經驗】"},
+{n:"7.02",t:"【挑戰】客戶,作為喚起覺察或洞見的方式"},
+{n:"7.03",t:"提出關於客戶的問題,例如他們的【思考方式】、價值觀、需求、想望與信念"},
+{n:"7.04",t:"提出能協助客戶探索【超越當前思維】的問題"},
+{n:"7.05",t:"邀請客戶分享更多【當下】的經驗"},
+{n:"7.06",t:"注意什麼是【有效的】,以促進客戶進展"},
+{n:"7.07",t:"因應客戶需求【調整】教練方式"},
+{n:"7.08",t:"協助客戶辨識影響當前與未來行為、思考或情緒【模式】的【因素】"},
+{n:"7.09",t:"邀請客戶產生關於如何【前進】以及他們【願意或能夠】做什麼的想法"},
+{n:"7.10",t:"支持客戶【重新框架】觀點"},
+{n:"7.11",t:"【不帶執著】地分享有可能為客戶創造新洞見的觀察、知識與感受"}]},
+{id:"8",cat:"D",name:"促進客戶成長",en:"Facilitates Client Growth",def:"與客戶合作,將學習與洞見轉化為行動;促進客戶在教練過程中的自主性",subs:[
+{n:"8.01",t:"與客戶一起將新的覺察、洞見或學習整合到其【世界觀】與【行為】中"},
+{n:"8.02",t:"與客戶合作,設計整合並擴展新學習的目標、行動與【當責】措施"},
+{n:"8.03",t:"認可並支持客戶在目標、行動與當責方法設計上的【自主性】"},
+{n:"8.04",t:"支持客戶辨識已確定行動步驟的潛在【成果】或學習"},
+{n:"8.05",t:"邀請客戶思考如何前進,包括資源、支持與潛在【障礙】"},
+{n:"8.06",t:"與客戶合作,在會談中或會談之間【總結】學習與洞見"},
+{n:"8.07",t:"與客戶合作,在整個教練合約期間整合學習並【維持進展】"},
+{n:"8.08",t:"【認可】客戶的進步與成功"},
+{n:"8.09",t:"與客戶合作【結束會談】"}]}
+];
+const ETHICS=[
+{id:"E1",name:"客戶與贊助者合約",en:"Agreements for Client and/or Sponsor Engagement",def:"第一部分:關於教練合約的建立與終止",subs:[
+{n:"1.1",t:"在教練【開始前】,與客戶、贊助者及相關方溝通,說明教練的本質,並【共同創建】關於角色、責任、保密、【財務安排】等面向的教練協議"},
+{n:"1.2",t:"尊重所有各方在教練合約期間,依協議條款【隨時】以【任何理由】終止教練關係的權利"}]},
+{id:"E2",name:"保密與法律遵循",en:"Confidentiality and Legal Compliance",def:"第二部分:保密、資訊交換、紀錄與法律義務",subs:[
+{n:"2.1",t:"無論擔任何種角色,對所有相關方維持【最嚴格】的保密"},
+{n:"2.2",t:"就所有教練合約期間各方之間【交換什麼資訊】、【如何交換】,訂有清楚的協議"},
+{n:"2.3",t:"就哪些保密資訊可能需要向有關當局【揭露】訂有清楚協議,例如非法活動、法律要求、法院命令,或對自己或他人有【立即危險】的風險"},
+{n:"2.4",t:"以促進保密、安全與隱私並符合法律的方式,維護、儲存與【銷毀】任何紀錄,包括【電子檔案】與通訊"},
+{n:"2.5",t:"直接以及透過我使用的任何【科技系統】(包括【人工智慧】),履行我對客戶、贊助者、同儕及大眾的道德與法律義務"},
+{n:"2.6",t:"對我的【支援人員】遵守道德準則相關標準負責"},
+{n:"2.7",t:"維護 ICF 專業人員的【隱私】,僅在獲得【授權】下使用其聯絡資訊"},
+{n:"2.8",t:"遵守【著作權法】,尊重他人的貢獻與【智慧財產】,僅主張自己素材的所有權"}]},
+{id:"E3",name:"專業行為與利益衝突",en:"Professional Conduct and Conflicts of Interest",def:"第三部分:多重關係、界線、偏見與利益衝突的管理",subs:[
+{n:"3.1",t:"覺察並與所有相關方【討論】擁有多重協議與關係的影響,以及潛在的【利益衝突】"},
+{n:"3.2",t:"透過【自我反思】、教練協議與【持續對話】,管理與客戶及贊助者的利益衝突與潛在利益衝突"},
+{n:"3.3",t:"透過與相關方一起處理問題、尋求專業協助,或【暫停或終止】專業關係,來解決利益衝突"},
+{n:"3.4",t:"負責覺察並設定清楚、適當且具【文化敏感度】的【界線】,以規範專業互動"},
+{n:"3.5",t:"藉由覺察並處理自己的【偏見】來維持公平,不因種族、性別認同、年齡等人類差異而【歧視】他人"},
+{n:"3.6",t:"留意教練關係中的【親密程度】,不與客戶或贊助者發生任何【性或戀愛】關係;若察覺關係轉變,採取適當行動或取消合約"},
+{n:"3.7",t:"當我以 ICF 專業人員【以外的身分】(如導師、治療師、人資專家)行事時,有責任向客戶【揭露】"},
+{n:"3.8",t:"向客戶揭露因【轉介】而已支付或收受的【報酬與利益】資訊"}]},
+{id:"E4",name:"致力於提供一致的價值",en:"Commitment to Delivering Consistent Value",def:"第四部分:權力差異、個人限制與價值變化",subs:[
+{n:"4.1",t:"覺察並與客戶合作,積極管理可能因文化、關係、心理或情境因素造成的【權力或地位差異】"},
+{n:"4.2",t:"認知到可能損害我教練表現的【個人限制】,必要時尋求支持,這可能需要【暫停或終止】教練關係"},
+{n:"4.3",t:"對教練關係所獲【價值】可能發生變化的跡象保持警覺並與客戶討論;適當時探索改變或【轉介】其他教練、專業人員或資源"}]},
+{id:"E5",name:"專業誠信與當責",en:"Professional Integrity and Accountability",def:"第五部分:資格、真實陳述與行善哲學",subs:[
+{n:"5.1",t:"準確表明我的【教練資格】,並在我的能力、專業、訓練、認證與 ICF 認證的【範圍內】工作"},
+{n:"5.2",t:"對我所提供的服務、教練專業以及教練的潛在價值,做出【真實準確】的口頭與書面陳述"},
+{n:"5.3",t:"秉持【行善】而非僅【避惡】的哲學,認知我的專業行為對客戶、利害關係人、教練專業與社會的影響"}]}
+];
+const CATS={A:"建立基礎 Foundation",B:"共同創建關係 Co-Creating the Relationship",C:"有效溝通 Communicating Effectively",D:"培養學習與成長 Cultivating Learning and Growth"};
+/* ====== 工具 ====== */
+const KW_RE=/【([^】]+)】/g;
+const plain=t=>t.replace(KW_RE,"$1");
+const kwsOf=t=>{const a=[];let m;KW_RE.lastIndex=0;while((m=KW_RE.exec(t)))a.push(m[1]);return a};
+const hl=t=>t.replace(KW_RE,'<span class="kw" onclick="this.classList.toggle(\'reveal\')">$1</span>');
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+function domainItems(scope){
+  const groups=scope==="comp"?COMPETENCIES:scope==="ethics"?ETHICS:COMPETENCIES.concat(ETHICS);
+  const items=[];
+  groups.forEach(g=>g.subs.forEach(s=>items.push({...s,g})));
+  return items;
+}
+function groupLabel(g){
+  return g.id.startsWith("E")?("道德準則 第"+"一二三四五"[+g.id[1]-1]+"部分:"+g.name)
+    :("職能 "+g.id+" "+g.name+"("+g.cat+"・"+CATS[g.cat].split(" ")[0]+")");
+}
+
+/* ====== 學習紀錄(記憶體 + 可持久化) ====== */
+let stats={};
+const KEY="icf-quiz-stats";
+const hasCS=typeof window!=="undefined"&&window.storage&&window.storage.get;
+async function loadStats(){
+  try{
+    if(hasCS){const r=await window.storage.get(KEY);if(r&&r.value)stats=JSON.parse(r.value)}
+    else{const v=localStorage.getItem(KEY);if(v)stats=JSON.parse(v)}
+  }catch(e){}
+}
+async function saveStats(){
+  try{
+    if(hasCS)await window.storage.set(KEY,JSON.stringify(stats));
+    else localStorage.setItem(KEY,JSON.stringify(stats));
+  }catch(e){}
+}
+function mark(item,ok){
+  const k=(item.g.id.startsWith("E")?"E":"C")+":"+item.n;
+  const s=stats[k]||(stats[k]={c:0,w:0,streak:0});
+  if(ok){s.c++;s.streak++}else{s.w++;s.streak=0}
+  saveStats();renderStats();
+}
+
+/* ====== 範圍選擇 ====== */
+const scopes={learn:"all",classify:"all",cloze:"all",number:"all"};
+function buildScope(elId,key,onChange){
+  const el=document.getElementById(elId);
+  el.innerHTML="";
+  [["all","全部"],["comp","核心職能"],["ethics","道德準則"]].forEach(([v,lab])=>{
+    const b=document.createElement("button");
+    b.className="chip"+(scopes[key]===v?" on":"");b.textContent=lab;
+    b.onclick=()=>{scopes[key]=v;buildScope(elId,key,onChange);if(onChange)onChange()};
+    el.appendChild(b);
+  });
+}
+
+/* ====== 學習頁 ====== */
+function renderLearn(){
+  const rail=document.getElementById("catRail");
+  rail.innerHTML=Object.entries(CATS).map(([L,name])=>{
+    const nums=COMPETENCIES.filter(c=>c.cat===L).map(c=>c.id+" "+c.name).join("、");
+    return `<div class="cat-card"><span class="letter">${L}</span> <span class="cname">${name}</span><div class="cnums">${nums}</div></div>`;
+  }).join("");
+  rail.style.display=scopes.learn==="ethics"?"none":"grid";
+  const groups=scopes.learn==="comp"?COMPETENCIES:scopes.learn==="ethics"?ETHICS:COMPETENCIES.concat(ETHICS);
+  document.getElementById("learnList").innerHTML=groups.map(g=>{
+    const eth=g.id.startsWith("E");
+    return `<div class="comp-block" data-g="${g.id}">
+      <div class="comp-head" onclick="this.parentElement.classList.toggle('open')">
+        <div class="badge${eth?" eth":""}">${eth?g.id[1]:g.id}</div>
+        <div><div class="comp-title">${eth?"道德準則・":""}${g.name}</div><div class="comp-en">${g.en}</div></div>
+        ${eth?"":`<div class="comp-cat">${g.cat}</div>`}
+      </div>
+      <div class="comp-body">
+        <div class="comp-def">定義:${g.def}</div>
+        ${g.subs.map(s=>`<div class="sub-item"><span class="sub-n">${s.n}</span><span>${hl(s.t)}</span></div>`).join("")}
+      </div></div>`;
+  }).join("");
+}
+document.getElementById("toggleKw").onclick=function(){
+  document.getElementById("learnList").classList.toggle("hidekw");
+  this.classList.toggle("on");
+};
+document.getElementById("expandAll").onclick=function(){
+  const list=document.querySelectorAll("#learnList .comp-block");
+  const anyClosed=[...list].some(b=>!b.classList.contains("open"));
+  list.forEach(b=>b.classList.toggle("open",anyClosed));
+  this.textContent=anyClosed?"全部收合":"全部展開";
+};
+
+/* ====== 測驗引擎 ====== */
+function runQuiz(areaId,questions){
+  const area=document.getElementById(areaId);
+  let idx=0,score=0;
+  function show(){
+    if(idx>=questions.length){
+      const pct=Math.round(score/questions.length*100);
+      const msg=pct===100?"全對!條文已經在心裡扎根了。":pct>=80?"很穩,再把錯的那幾條看一眼。":pct>=60?"有基礎了,弱點複習頁在等你。":"別急——慢慢來,比較快。";
+      area.innerHTML=`<div class="result"><div class="big">${score} / ${questions.length}</div><div class="msg">${msg}</div><button class="btn btn-primary" id="againBtn">再來一輪</button></div>`;
+      document.getElementById("againBtn").onclick=()=>area.dispatchEvent(new CustomEvent("again"));
+      return;
+    }
+    const q=questions[idx];
+    area.innerHTML=`<div class="qcard">
+      <div class="qmeta"><span class="qtype-tag">${q.tag}</span><span class="qprog">第 ${idx+1} / ${questions.length} 題</span></div>
+      <div class="qtext">${q.text}</div>
+      <div class="opts">${q.options.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div>
+      <div class="feedback" id="fb"></div>
+      <div class="next-row" style="display:none" id="nx"><button class="btn btn-primary">下一題</button></div>
+    </div>`;
+    area.querySelectorAll(".opt").forEach(btn=>{
+      btn.onclick=()=>{
+        const i=+btn.dataset.i,ok=i===q.answer;
+        area.querySelectorAll(".opt").forEach((b,j)=>{
+          b.disabled=true;
+          if(j===q.answer)b.classList.add("correct");
+          else if(j===i)b.classList.add("wrong");
+        });
+        if(ok)score++;
+        mark(q.item,ok);
+        const fb=document.getElementById("fb");
+        fb.className="feedback show "+(ok?"ok":"no");
+        fb.innerHTML=(ok?"答對了。":"再看一次:")+`<br><span class="src">${q.item.n}(${groupLabel(q.item.g)})</span><br>${hl(q.item.t)}`;
+        document.getElementById("nx").style.display="block";
+        area.querySelector("#nx .btn").onclick=()=>{idx++;show()};
+      };
+    });
+  }
+  show();
+}
+
+/* ====== 出題器 ====== */
+function qClassify(item,scope){
+  const eth=item.g.id.startsWith("E");
+  const pool=(eth?ETHICS:COMPETENCIES).filter(g=>g.id!==item.g.id);
+  const opts=shuffle(pool).slice(0,3).concat([item.g]);
+  const shuffled=shuffle(opts);
+  return {tag:"歸類",item,
+    text:`下面這一條屬於哪一${eth?"個道德準則章節":"項核心職能"}?<br><br>「${esc(plain(item.t))}」`,
+    options:shuffled.map(g=>groupLabel(g)),
+    answer:shuffled.indexOf(item.g)};
+}
+function qCloze(item,scope){
+  const kws=kwsOf(item.t);
+  const kw=pick(kws);
+  const others=[...new Set(domainItems(scope).filter(x=>x!==item).flatMap(x=>kwsOf(x.t)))].filter(k=>k!==kw&&!item.t.includes(k));
+  const opts=shuffle([kw].concat(shuffle(others).slice(0,3)));
+  let replaced=false;
+  const text=item.t.replace(KW_RE,(m,g1)=>{
+    if(g1===kw&&!replaced){replaced=true;return '<span class="blank">____</span>'}
+    return g1;
+  });
+  return {tag:"填空",item,
+    text:`${item.n}(${groupLabel(item.g)}):<br><br>${text}`,
+    options:opts,answer:opts.indexOf(kw)};
+}
+function qNumber(item,scope){
+  const sibs=item.g.subs.filter(s=>s.n!==item.n);
+  let others=shuffle(sibs).slice(0,3);
+  if(others.length<3){
+    const fill=shuffle(domainItems(scope).filter(x=>x.n!==item.n&&!others.includes(x))).slice(0,3-others.length);
+    others=others.concat(fill);
+  }
+  const opts=shuffle([item].concat(others));
+  return {tag:"條號",item,
+    text:`「${groupLabel(item.g)}」中,條文 <b style="color:var(--pine);font-family:var(--serif)">${item.n}</b> 的內容是?`,
+    options:opts.map(o=>plain(o.t)),
+    answer:opts.indexOf(item)};
+}
+function makeQuestions(scope,gen,n=10){
+  const items=shuffle(domainItems(scope)).slice(0,n);
+  return items.map(it=>gen(it,scope));
+}
+
+/* ====== 各測驗頁 ====== */
+function bindQuiz(btnId,areaId,scopeKey,gen){
+  const start=()=>runQuiz(areaId,makeQuestions(scopes[scopeKey],gen));
+  document.getElementById(btnId).onclick=start;
+  document.getElementById(areaId).addEventListener("again",start);
+}
+bindQuiz("startClassify","classifyArea","classify",qClassify);
+bindQuiz("startCloze","clozeArea","cloze",qCloze);
+bindQuiz("startNumber","numberArea","number",qNumber);
+
+/* ====== 弱點複習 ====== */
+function weakItems(){
+  const all=domainItems("all");
+  return all.filter(it=>{
+    const k=(it.g.id.startsWith("E")?"E":"C")+":"+it.n;
+    const s=stats[k];return s&&s.w>0&&s.streak<2;
+  });
+}
+function startReview(){
+  const weak=weakItems();
+  const area=document.getElementById("reviewArea");
+  if(!weak.length){area.innerHTML='<p class="empty">目前沒有需要複習的條文——不是還沒開始練習,就是你已經把錯過的都連續答對兩次了。</p>';return}
+  const qs=shuffle(weak).slice(0,10).map(it=>pick([qCloze,qClassify,qNumber])(it,"all"));
+  runQuiz("reviewArea",qs);
+}
+document.getElementById("startReview").onclick=startReview;
+document.getElementById("reviewArea").addEventListener("again",startReview);
+
+/* ====== 學習紀錄 ====== */
+function renderStats(){
+  const area=document.getElementById("statsArea");
+  const groups=COMPETENCIES.concat(ETHICS);
+  let totalC=0,totalW=0;
+  const cards=groups.map(g=>{
+    let c=0,w=0;
+    g.subs.forEach(s=>{const k=(g.id.startsWith("E")?"E":"C")+":"+s.n;const st=stats[k];if(st){c+=st.c;w+=st.w}});
+    totalC+=c;totalW+=w;
+    const tot=c+w,pct=tot?Math.round(c/tot*100):0;
+    return `<div class="stat-card"><div class="sname">${g.id.startsWith("E")?"道德・":""}${g.name}</div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="snum">${tot?`答對率 ${pct}%(${c} 對 / ${w} 錯)`:"尚未練習"}</div></div>`;
+  }).join("");
+  const weak=weakItems();
+  const weakHtml=weak.length?weak.map(it=>`<div class="weak-item"><span class="sub-n">${it.n}</span> ${groupLabel(it.g)}<br>${hl(it.t)}</div>`).join("")
+    :'<p class="empty">目前沒有弱點條文。</p>';
+  area.innerHTML=`<h2 style="font-family:var(--serif);margin-bottom:6px">總計:${totalC} 對 / ${totalW} 錯</h2>
+    <p class="hint">錯過且尚未連續答對兩次的條文會列在下方,並進入「弱點複習」。</p>
+    <div class="stat-grid">${cards}</div>
+    <h3 style="font-family:var(--serif);margin:10px 0 8px">弱點條文(${weak.length})</h3>${weakHtml}`;
+}
+document.getElementById("resetStats").onclick=async()=>{
+  if(!confirm("確定要清除所有練習紀錄嗎?"))return;
+  stats={};try{if(hasCS)await window.storage.delete(KEY);else localStorage.removeItem(KEY)}catch(e){}
+  renderStats();
+};
+
+/* ====== 分頁 ====== */
+document.querySelectorAll(".tab").forEach(t=>{
+  t.onclick=()=>{
+    document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));
+    t.classList.add("active");
+    document.getElementById("p-"+t.dataset.p).classList.add("active");
+    if(t.dataset.p==="stats")renderStats();
+  };
+});
+
+/* ====== 啟動 ====== */
+buildScope("learnScope","learn",renderLearn);
+buildScope("classifyScope","classify");
+buildScope("clozeScope","cloze");
+buildScope("numberScope","number");
+renderLearn();
+renderStats();
+loadStats().then(renderStats);
+</script>
+</body>
+</html>
